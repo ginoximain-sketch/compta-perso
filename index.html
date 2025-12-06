@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compta E-commerce & Téléphones</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2E3192 0%, #1BFFFF 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 15px 30px;
+            background: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .tab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #2E3192 0%, #1BFFFF 100%);
+            color: white;
+        }
+
+        .sheet {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .sheet.active {
+            display: block;
+        }
+
+        h2 {
+            color: #2E3192;
+            margin-bottom: 25px;
+            font-size: 28px;
+            border-bottom: 3px solid #2E3192;
+            padding-bottom: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2E3192;
+            box-shadow: 0 0 0 3px rgba(46, 49, 146, 0.1);
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2E3192 0%, #1BFFFF 100%);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        th {
+            background: linear-gradient(135deg, #2E3192 0%, #1BFFFF 100%);
+            color: white;
+            padding: 15px 10px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:hover {
+            background: #f8f9ff;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            padding: 25px;
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            font-size: 15px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .card .value {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .card-blue { background: linear-gradient(135deg, #2E3192 0%, #1BFFFF 100%); }
+        .card-green { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .card-orange { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .card-purple { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; }
+
+        .chart-container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .delete-btn, .edit-btn {
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+
+        .delete-btn {
+            background: #f5576c;
+        }
+
+        .delete-btn:hover {
+            background: #d63447;
+        }
+
+        .edit-btn {
+            background: #4facfe;
+        }
+
+        .edit-btn:hover {
+            background: #2d8fd8;
+        }
+
+        .loading {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 2000;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2E3192;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .date-filter {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: end;
+        }
+    </style>
+</head>
+<body>
+    <div class="loading" id="loading">⏳ Chargement...</div>
+    
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="changeTab('dashboard')">📊 Dashboard</button>
+            <button class="tab" onclick="changeTab('ecommerce')">🛒 E-commerce</button>
+            <button class="tab" onclick="changeTab('telephones')">📱 Téléphones</button>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="sheet active">
+            <h2>📊 Tableau de Bord Global</h2>
+            
+            <div class="date-filter">
+                <div class="form-group">
+                    <label>Date Début</label>
+                    <input type="date" id="filterDateDebut">
+                </div>
+                <div class="form-group">
+                    <label>Date Fin</label>
+                    <input type="date" id="filterDateFin">
+                </div>
+                <button class="btn btn-primary" onclick="filtrerDashboard()">🔍 Filtrer</button>
+                <button class="btn" style="background: #666; color: white;" onclick="resetFiltre()">🔄 Réinitialiser</button>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card card-blue">
+                    <h3>💰 CA Total E-commerce</h3>
+                    <div class="value" id="dashCAEcom">0 DA</div>
+                </div>
+                <div class="card card-green">
+                    <h3>📱 CA Total Téléphones</h3>
+                    <div class="value" id="dashCATel">0 DA</div>
+                </div>
+                <div class="card card-orange">
+                    <h3>💵 Bénéfice E-commerce</h3>
+                    <div class="value" id="dashBenefEcom">0 DA</div>
+                </div>
+                <div class="card card-purple">
+                    <h3>💵 Bénéfice Téléphones</h3>
+                    <div class="value" id="dashBenefTel">0 DA</div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card card-green">
+                    <h3>💸 Bénéfice Total</h3>
+                    <div class="value" id="dashBenefTotal">0 DA</div>
+                </div>
+                <div class="card card-blue">
+                    <h3>📦 Commandes E-commerce</h3>
+                    <div class="value" id="dashNbEcom">0</div>
+                </div>
+                <div class="card card-orange">
+                    <h3>📱 Téléphones Vendus</h3>
+                    <div class="value" id="dashNbTel">0</div>
+                </div>
+                <div class="card card-purple">
+                    <h3>📊 Taux Confirmation Moy.</h3>
+                    <div class="value" id="dashTauxConf">0%</div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px;">
+                <div class="chart-container">
+                    <h3 style="color: #2E3192; margin-bottom: 15px;">📈 CA par Secteur</h3>
+                    <canvas id="chartSecteur" width="400" height="300"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 style="color: #2E3192; margin-bottom: 15px;">📊 Évolution Bénéfices</h3>
+                    <canvas id="chartEvolution" width="400" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- E-commerce -->
+        <div id="ecommerce" class="sheet">
+            <h2>🛒 Gestion E-commerce</h2>
+            
+            <div class="info-box">
+                <strong>💡 Info :</strong> Le coût réel de pub est calculé automatiquement en fonction des taux de confirmation et de livraison.
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Nom du Produit</label>
+                    <input type="text" id="ecomProduit" placeholder="Ex: Montre connectée">
+                </div>
+                <div class="form-group">
+                    <label>Prix du Produit (DA)</label>
+                    <input type="number" id="ecomPrix" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>Charges Externes (DA)</label>
+                    <input type="number" id="ecomCharges" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>Prix Publicité (DA)</label>
+                    <input type="number" id="ecomPub" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>Amortissement Livraison (DA)</label>
+                    <input type="number" id="ecomLivraison" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>% Confirmation</label>
+                    <input type="number" id="ecomConfirm" placeholder="Ex: 60" min="0" max="100">
+                </div>
+                <div class="form-group">
+                    <label>% Livraison Réussie</label>
+                    <input type="number" id="ecomLivraison" placeholder="Ex: 80" min="0" max="100">
+                </div>
+                <div class="form-group">
+                    <label>Prix de Vente (DA)</label>
+                    <input type="number" id="ecomVente" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="ecomDate">
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" onclick="ajouterEcommerce()">➕ Ajouter Vente</button>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th>Prix Produit</th>
+                        <th>Charges Ext.</th>
+                        <th>Pub Initiale</th>
+                        <th>Livraison</th>
+                        <th>% Confirm</th>
+                        <th>% Livraison</th>
+                        <th>Coût Pub Réel</th>
+                        <th>Prix Vente</th>
+                        <th>Bénéfice</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyEcom"></tbody>
+            </table>
+        </div>
+
+        <!-- Téléphones -->
+        <div id="telephones" class="sheet">
+            <h2>📱 Gestion Téléphones</h2>
+            
+            <div class="info-box">
+                <strong>💡 Info :</strong> Cochez "Déverrouillage" si le téléphone a nécessité un déblocage software.
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Nom du Téléphone</label>
+                    <input type="text" id="telNom" placeholder="Ex: iPhone 12 Pro">
+                </div>
+                <div class="form-group">
+                    <label>Numéro de Série (IMEI)</label>
+                    <input type="text" id="telSerie" placeholder="Ex: 352094104361891">
+                </div>
+                <div class="form-group">
+                    <label>Prix d'Achat (DA)</label>
+                    <input type="number" id="telAchat" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>Prix Déverrouillage (DA)</label>
+                    <input type="number" id="telDeverrouillage" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>Charges Externes (DA)</label>
+                    <input type="number" id="telCharges" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>Prix de Vente (DA)</label>
+                    <input type="number" id="telVente" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>Date de Vente</label>
+                    <input type="date" id="telDate">
+                </div>
+                <div class="form-group">
+                    <label style="margin-bottom: 12px;">Déverrouillage Effectué ?</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="telDeverrouille">
+                        <span>Oui, déverrouillage effectué</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" onclick="ajouterTelephone()">➕ Ajouter Téléphone</button>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>N° Série (IMEI)</th>
+                        <th>Prix Achat</th>
+                        <th>Déverrouillage</th>
+                        <th>Charges Ext.</th>
+                        <th>Coût Total</th>
+                        <th>Prix Vente</th>
+                        <th>Bénéfice</th>
+                        <th>Date Vente</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyTel"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script>
+        // ⚠️ REMPLACE CES VALEURS PAR TES CLÉS SUPABASE
+        const SUPABASE_URL = 'https://glrdulvgvfjwmljypfol.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_slKqYK0J6YUBw-51estCPw_3FYkmZm2';
+        
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        
+        var ecommerce = [];
+        var telephones = [];
+        var dateDebutFiltre = null;
+        var dateFinFiltre = null;
+
+        async function chargerDonnees() {
+            showLoading();
+            try {
+                const [e, t] = await Promise.all([
+                    supabase.from('ecommerce').select('*').order('id', { ascending: false }),
+                    supabase.from('telephones').select('*').order('id', { ascending: false })
+                ]);
+                
+                ecommerce = e.data || [];
+                telephones = t.data || [];
+                
+                afficherEcommerce();
+                afficherTelephones();
+                updateDashboard();
+            } catch (err) {
+                console.error('Erreur chargement:', err);
+                alert('Erreur de connexion à Supabase !');
+            }
+            hideLoading();
+        }
+
+        function showLoading() {
+            document.getElementById('loading').classList.add('active');
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').classList.remove('active');
+        }
+
+        document.getElementById('ecomDate').valueAsDate = new Date();
+        document.getElementById('telDate').valueAsDate = new Date();
+        chargerDonnees();
+
+        function changeTab(tab) {
+            var sheets = ['dashboard', 'ecommerce', 'telephones'];
+            var tabs = document.querySelectorAll('.tab');
+            
+            sheets.forEach(function(s) {
+                document.getElementById(s).classList.remove('active');
+            });
+            
+            tabs.forEach(function(t) {
+                t.classList.remove('active');
+            });
+            
+            document.getElementById(tab).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (tab === 'dashboard') {
+                updateDashboard();
+            }
+        }
+
+        async function ajouterEcommerce() {
+            var produit = document.getElementById('ecomProduit').value;
+            var prix = parseFloat(document.getElementById('ecomPrix').value) || 0;
+            var charges = parseFloat(document.getElementById('ecomCharges').value) || 0;
+            var pub = parseFloat(document.getElementById('ecomPub').value) || 0;
+            var livraison = parseFloat(document.getElementById('ecomLivraison').value) || 0;
+            var confirm = parseFloat(document.getElementById('ecomConfirm').value) || 0;
+            var livraisonPct = parseFloat(document.getElementById('ecomLivraison').value) || 0;
+            var vente = parseFloat(document.getElementById('ecomVente').value) || 0;
+            var date = document.getElementById('ecomDate').value;
+
+            if (!produit || vente === 0 || !date) {
+                alert('Veuillez remplir les champs obligatoires');
+                return;
+            }
+
+            var coutPubReel = pub / ((confirm / 100) * (livraisonPct / 100));
+            var coutTotal = prix + charges + coutPubReel + livraison;
+            var benefice = vente - coutTotal;
+
+            showLoading();
+            const { data, error } = await supabase.from('ecommerce').insert({
+                produit: produit,
+                prix: prix,
+                charges: charges,
+                pub: pub,
+                livraison: livraison,
+                confirm: confirm,
+                livraison_pct: livraisonPct,
+                cout_pub_reel: coutPubReel,
+                vente: vente,
+                benefice: benefice,
+                date: date
+            }).select();
+
+            if (error) {
+                alert('Erreur : ' + error.message);
+                hideLoading();
+                return;
+            }
+
+            ecommerce.unshift(data[0]);
+
+            document.getElementById('ecomProduit').value = '';
+            document.getElementById('ecomPrix').value = '';
+            document.getElementById('ecomCharges').value = '';
+            document.getElementById('ecomPub').value = '';
+            document.getElementById('ecomLivraison').value = '';
+            document.getElementById('ecomConfirm').value = '';
+            document.getElementById('ecomLivraison').value = '';
+            document.getElementById('ecomVente').value = '';
+            document.getElementById('ecomDate').valueAsDate = new Date();
+
+            afficherEcommerce();
+            updateDashboard();
+            hideLoading();
+        }
+
+        function afficherEcommerce() {
+            var html = '';
+            for (var i = 0; i < ecommerce.length; i++) {
+                var e = ecommerce[i];
+                var color = e.benefice >= 0 ? '#43e97b' : '#f5576c';
+                html += '<tr>' +
+                    '<td><strong>' + e.produit + '</strong></td>' +
+                    '<td>' + e.prix.toFixed(2) + ' DA</td>' +
+                    '<td>' + e.charges.toFixed(2) + ' DA</td>' +
+                    '<td>' + e.pub.toFixed(2) + ' DA</td>' +
+                    '<td>' + e.livraison.toFixed(2) + ' DA</td>' +
+                    '<td>' + e.confirm.toFixed(0) + '%</td>' +
+                    '<td>' + e.livraison_pct.toFixed(0) + '%</td>' +
+                    '<td><strong>' + e.cout_pub_reel.toFixed(2) + ' DA</strong></td>' +
+                    '<td>' + e.vente.toFixed(2) + ' DA</td>' +
+                    '<td style="color:' + color + ';font-weight:bold">' + e.benefice.toFixed(2) + ' DA</td>' +
+                    '<td>' + new Date(e.date).toLocaleDateString('fr-FR') + '</td>' +
+                    '<td><button class="delete-btn" onclick="supprimerEcom(' + e.id + ')">🗑️</button></td>' +
+                    '</tr>';
+            }
+            document.getElementById('tbodyEcom').innerHTML = html;
+        }
+
+        async function supprimerEcom(id) {
+            if (!confirm('Supprimer cette vente ?')) return;
+            
+            showLoading();
+            const { error } = await supabase.from('ecommerce').delete().eq('id', id);
+            
+            if (error) {
+                alert('Erreur : ' + error.message);
+                hideLoading();
+                return;
+            }
+
+            ecommerce = ecommerce.filter(e => e.id !== id);
+            afficherEcommerce();
+            updateDashboard();
+            hideLoading();
+        }
+
+        async function ajouterTelephone() {
+            var nom = document.getElementById('telNom').value;
+            var serie = document.getElementById('telSerie').value;
+            var achat = parseFloat(document.getElementById('telAchat').value) || 0;
+            var deverrouillage = parseFloat(document.getElementById('telDeverrouillage').value) || 0;
+            var charges = parseFloat(document.getElementById('telCharges').value) || 0;
+            var vente = parseFloat(document.getElementById('telVente').value) || 0;
+            var date = document.getElementById('telDate').value;
+            var deverrouille = document.getElementById('telDeverrouille').checked;
+
+            if (!nom || !serie || vente === 0 || !date) {
+                alert('Veuillez remplir les champs obligatoires');
+                return;
+            }
+
+            var coutDeverrouillage = deverrouille ? deverrouillage : 0;
+            var coutTotal = achat + coutDeverrouillage + charges;
+            var benefice = vente - coutTotal;
+
+            showLoading();
+            const { data, error } = await supabase.from('telephones').insert({
+                nom: nom,
+                serie: serie,
+                achat: achat,
+                deverrouillage: coutDeverrouillage,
+                charges: charges,
+                cout_total: coutTotal,
+                vente: vente,
+                benefice: benefice,
+                deverrouille: deverrouille,
+                date: date
+            }).select();
+
+            if (error) {
+                alert('Erreur : ' + error.message);
+                hideLoading();
+                return;
+            }
+
+            telephones.unshift(data[0]);
+
+            document.getElementById('telNom').value = '';
+            document.getElementById('telSerie').value = '';
+            document.getElementById('telAchat').value = '';
+            document.getElementById('telDeverrouillage').value = '';
+            document.getElementById('telCharges').value = '';
+            document.getElementById('telVente').value = '';
+            document.getElementById('telDate').valueAsDate = new Date();
+            document.getElementById('telDeverrouille').checked = false;
+
+            afficherTelephones();
+            updateDashboard();
+            hideLoading();
+        }
+
+        function afficherTelephones() {
+            var html = '';
+            for (var i = 0; i < telephones.length; i++) {
+                var t = telephones[i];
+                var color = t.benefice >= 0 ? '#43e97b' : '#f5576c';
+                var deverrouilleBadge = t.deverrouille ? '✅ Oui' : '❌ Non';
+                html += '<tr>' +
+                    '<td><strong>' + t.nom + '</strong></td>' +
+                    '<td>' + t.serie + '</td>' +
+                    '<td>' + t.achat.toFixed(2) + ' DA</td>' +
+                    '<td>' + deverrouilleBadge + ' (' + t.deverrouillage.toFixed(2) + ' DA)</td>' +
+                    '<td>' + t.charges.toFixed(2) + ' DA</td>' +
+                    '<td><strong>' + t.cout_total.toFixed(2) + ' DA</strong></td>' +
+                    '<td>' + t.vente.toFixed(2) + ' DA</td>' +
+                    '<td style="color:' + color + ';font-weight:bold">' + t.benefice.toFixed(2) + ' DA</td>' +
+                    '<td>' + new Date(t.date).toLocaleDateString('fr-FR') + '</td>' +
+                    '<td><button class="delete-btn" onclick="supprimerTel(' + t.id + ')">🗑️</button></td>' +
+                    '</tr>';
+            }
+            document.getElementById('tbodyTel').innerHTML = html;
+        }
+
+        async function supprimerTel(id) {
+            if (!confirm('Supprimer ce téléphone ?')) return;
+            
+            showLoading();
+            const { error } = await supabase.from('telephones').delete().eq('id', id);
+            
+            if (error) {
+                alert('Erreur : ' + error.message);
+                hideLoading();
+                return;
+            }
+
+            telephones = telephones.filter(t => t.id !== id);
+            afficherTelephones();
+            updateDashboard();
+            hideLoading();
+        }
+
+        function filtrerDashboard() {
+            var debut = document.getElementById('filterDateDebut').value;
+            var fin = document.getElementById('filterDateFin').value;
+            
+            if (!debut || !fin) {
+                alert('Veuillez sélectionner les deux dates');
+                return;
+            }
+            
+            dateDebutFiltre = new Date(debut);
+            dateFinFiltre = new Date(fin);
+            updateDashboard();
+        }
+
+        function resetFiltre() {
+            document.getElementById('filterDateDebut').value = '';
+            document.getElementById('filterDateFin').value = '';
+            dateDebutFiltre = null;
+            dateFinFiltre = null;
+            updateDashboard();
+        }
+
+        function updateDashboard() {
+            var ecomFiltre = ecommerce;
+            var telFiltre = telephones;
+            
+            if (dateDebutFiltre && dateFinFiltre) {
+                ecomFiltre = ecommerce.filter(function(e) {
+                    var d = new Date(e.date);
+                    return d >= dateDebutFiltre && d <= dateFinFiltre;
+                });
+                telFiltre = telephones.filter(function(t) {
+                    var d = new Date(t.date);
+                    return d >= dateDebutFiltre && d <= dateFinFiltre;
+                });
+            }
+
+            var caEcom = 0, benefEcom = 0;
+            for (var i = 0; i < ecomFiltre.length; i++) {
+                caEcom += ecomFiltre[i].vente;
+                benefEcom += ecomFiltre[i].benefice;
+            }
+
+            var caTel = 0, benefTel = 0;
+            for (var i = 0; i < telFiltre.length; i++) {
+                caTel += telFiltre[i].vente;
+                benefTel += telFiltre[i].benefice;
+            }
+
+            var totalConf = 0;
+            for (var i = 0; i < ecomFiltre.length; i++) {
+                totalConf += ecomFiltre[i].confirm;
+            }
+            var moyConf = ecomFiltre.length > 0 ? (totalConf / ecomFiltre.length) : 0;
+
+            document.getElementById('dashCAEcom').textContent = caEcom.toFixed(2) + ' DA';
+            document.getElementById('dashCATel').textContent = caTel.toFixed(2) + ' DA';
+            document.getElementById('dashBenefEcom').textContent = benefEcom.toFixed(2) + ' DA';
+            document.getElementById('dashBenefTel').textContent = benefTel.toFixed(2) + ' DA';
+            document.getElementById('dashBenefTotal').textContent = (benefEcom + benefTel).toFixed(2) + ' DA';
+            document.getElementById('dashNbEcom').textContent = ecomFiltre.length;
+            document.getElementById('dashNbTel').textContent = telFiltre.length;
+            document.getElementById('dashTauxConf').textContent = moyConf.toFixed(1) + '%';
+
+            drawCharts(ecomFiltre, telFiltre, caEcom, caTel, benefEcom, benefTel);
+        }
+
+        function drawCharts(ecomFiltre, telFiltre, caEcom, caTel, benefEcom, benefTel) {
+            var canvas1 = document.getElementById('chartSecteur');
+            var ctx1 = canvas1.getContext('2d');
+            ctx1.clearRect(0, 0, 400, 300);
+
+            if (caEcom > 0 || caTel > 0) {
+                var total = caEcom + caTel;
+                var angle = 0;
+                var colors = ['#2E3192', '#1BFFFF'];
+                var data = [caEcom, caTel];
+                var labels = ['E-commerce', 'Téléphones'];
+
+                for (var i = 0; i < data.length; i++) {
+                    var slice = (data[i] / total) * 2 * Math.PI;
+                    ctx1.fillStyle = colors[i];
+                    ctx1.beginPath();
+                    ctx1.moveTo(200, 150);
+                    ctx1.arc(200, 150, 100, angle, angle + slice);
+                    ctx1.closePath();
+                    ctx1.fill();
+                    angle += slice;
+                }
+
+                ctx1.fillStyle = '#333';
+                ctx1.font = 'bold 14px Arial';
+                ctx1.fillText('E-com: ' + caEcom.toFixed(0) + ' DA', 20, 270);
+                ctx1.fillText('Tél: ' + caTel.toFixed(0) + ' DA', 20, 290);
+            }
+
+            var canvas2 = document.getElementById('chartEvolution');
+            var ctx2 = canvas2.getContext('2d');
+            ctx2.clearRect(0, 0, 400, 300);
+
+            var max = Math.max(benefEcom, benefTel, 1);
+            
+            ctx2.fillStyle = '#2E3192';
+            ctx2.fillRect(100, 300 - (benefEcom / max * 200), 80, benefEcom / max * 200);
+            ctx2.fillStyle = '#333';
+            ctx2.font = '12px Arial';
+            ctx2.fillText(benefEcom.toFixed(0), 120, 285 - (benefEcom / max * 200));
+
+            ctx2.fillStyle = '#1BFFFF';
+            ctx2.fillRect(220, 300 - (benefTel / max * 200), 80, benefTel / max * 200);
+            ctx2.fillStyle = '#333';
+            ctx2.fillText(benefTel.toFixed(0), 240, 285 - (benefTel / max * 200));
+
+            ctx2.fillStyle = '#333';
+            ctx2.font = 'bold 12px Arial';
+            ctx2.fillText('E-commerce', 100, 320);
+            ctx2.fillText('Téléphones', 220, 320);
+        }
+    </script>
+</body>
+</html>
